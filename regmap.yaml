@@ -1,0 +1,50 @@
+ip: pflash
+contract: { aw: 8, dw: 32 }
+base: 0x10015000
+size: 0x100
+regs:
+  - name: cmd
+    offset: 0x00
+    desc: CFI flash command register
+    fields:
+      - { name: op, bits: "7:0", sw: rw, hw: r, swmod: true, reset: 255 }
+  - name: addr
+    offset: 0x04
+    desc: word address index
+    fields:
+      - { name: val, width: 32, sw: rw, hw: r, reset: 0 }
+  - name: wdata
+    offset: 0x08
+    desc: program data word
+    fields:
+      - { name: val, width: 32, sw: rw, hw: r, swmod: true, reset: 0 }
+  - name: rdata
+    offset: 0x0C
+    desc: read array / CFI query / status output
+    fields:
+      - { name: val, width: 32, sw: r, hw: w }
+  - name: status
+    offset: 0x10
+    desc: CFI status register
+    fields:
+      - { name: val, width: 32, sw: r, hw: w }
+  - name: lock
+    offset: 0x14
+    desc: sector lock mask (1 bit per 16-word sector)
+    fields:
+      - { name: mask, width: 32, sw: rw, hw: r, reset: 0 }
+  - name: arch_id
+    offset: 0xF4
+    desc: architecture identifier
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, reset: 0 }
+  - name: cap
+    offset: 0xF8
+    desc: hardware capability mask
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, reset: 0 }
+  - name: version
+    offset: 0xFC
+    desc: IP revision identifier
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, reset: 0 }

@@ -1,0 +1,45 @@
+name: pflash
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: pflash-xirang-bsv
+  display_name: CFI parallel NOR flash controller
+  summary: QEMU cfi.pflash01 compatible NOR flash controller with CFI query, program, erase, and lock.
+  category: memory
+  subcategories:
+  - flash
+  ip_family: pflash
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+params:
+  words:
+    type: int
+    default: 64
+    range: [16, 256]
+features: {}
+test:
+  unused:
+  - cmd_op
+  - cmd_op_wr
+  - wdata_wr
+emit:
+- kind: bsv
+  package: Pflash
+  module: mkPflash
+  config_type: PflashCfg
+  interface: PflashIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
